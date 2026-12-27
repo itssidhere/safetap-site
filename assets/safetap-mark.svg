@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="SafeTap">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1B9B6D"/>
+      <stop offset=".5" stop-color="#147D58"/>
+      <stop offset="1" stop-color="#0E6043"/>
+    </linearGradient>
+    <linearGradient id="glaze" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".16"/>
+      <stop offset=".5" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="shield" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1B9B6D"/>
+      <stop offset="1" stop-color="#0E6043"/>
+    </linearGradient>
+  </defs>
+  <rect width="120" height="120" rx="26.8" fill="url(#tile)"/>
+  <rect width="120" height="120" rx="26.8" fill="url(#glaze)"/>
+  <rect x="1" y="1" width="118" height="118" rx="25.8" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="2"/>
+  <circle cx="60" cy="60" r="45.6" fill="none" stroke="#fff" stroke-opacity=".94" stroke-width="6" stroke-linecap="round" stroke-dasharray="36.1 11.65" transform="rotate(-82.8 60 60)"/>
+  <circle cx="60" cy="60" r="33.6" fill="#fff"/>
+  <path d="M60 41.5 L74.5 47.6 V59.2 C74.5 68.8 68.3 75.4 60 78.6 C51.7 75.4 45.5 68.8 45.5 59.2 V47.6 Z" fill="url(#shield)"/>
+  <path d="M53.6 59.8 L58.3 64.4 L67 55.2" fill="none" stroke="#fff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

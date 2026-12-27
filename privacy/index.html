@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Privacy Policy | SafeTap</title>
+  <meta name="description" content="How SafeTap protects your iPhone without collecting your browsing history or reading your texts on a server.">
+  <link rel="canonical" href="https://usesafetap.com/privacy">
+  <meta name="theme-color" content="#F5F5F2">
+  <link rel="icon" href="../assets/safetap-mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/AppIcon-1024.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="wrap site-header">
+    <a class="brand" href="../index.html" aria-label="SafeTap home">
+      <img src="../assets/safetap-mark.svg" alt="" width="32" height="32">
+      SafeTap
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../privacy.html" aria-current="page">Privacy</a>
+      <a href="../terms.html">Terms</a>
+      <a href="../support.html">Support</a>
+    </nav>
+  </header>
+
+  <main id="main" class="wrap doc">
+    <header class="doc__header">
+      <h1 class="display display--doc">Privacy Policy</h1>
+      <p class="lede">SafeTap protects your iPhone by checking websites and texts on the device. We don’t see your browsing, we don’t read your messages, and we never sell data.</p>
+      <p class="doc__meta">Effective December 27, 2026</p>
+    </header>
+
+    <nav class="toc" aria-label="On this page">
+      <p>On this page</p>
+      <ol>
+        <li><a href="#web-shield">Web &amp; Phishing Shield</a></li>
+        <li><a href="#safari">Safari blocker</a></li>
+        <li><a href="#texts">Scam Text Filter</a></li>
+        <li><a href="#breach">Email Breach Watch</a></li>
+        <li><a href="#health">Wi-Fi &amp; iOS Health</a></li>
+        <li><a href="#purchases">Subscriptions</a></li>
+        <li><a href="#not-collected">What we never collect</a></li>
+        <li><a href="#storage">Storage and deletion</a></li>
+        <li><a href="#third-parties">Third-party services</a></li>
+        <li><a href="#rights">Your choices and rights</a></li>
+        <li><a href="#children">Children</a></li>
+        <li><a href="#changes">Changes</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ol>
+    </nav>
+
+    <article class="prose">
+      <section class="summary tile" aria-labelledby="short-version">
+        <h2 id="short-version">The short version</h2>
+        <ul>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 10.3 3.2 3.2L15 6.6"/></svg><span>SafeTap has <strong>no accounts, no ads, no analytics, and no tracking SDKs</strong>.</span></li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 10.3 3.2 3.2L15 6.6"/></svg><span>Website filtering happens on your iPhone. <strong>Your browsing history is never logged, collected, or sold.</strong></span></li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 10.3 3.2 3.2L15 6.6"/></svg><span>Scam text filtering is <strong>100% offline</strong>. Message content never leaves your device.</span></li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 10.3 3.2 3.2L15 6.6"/></svg><span>Breach checks are <strong>optional</strong> and send only the email addresses you choose to watch.</span></li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 10.3 3.2 3.2L15 6.6"/></svg><span>Everything SafeTap stores stays on your iPhone. Deleting the app deletes it.</span></li>
+        </ul>
+      </section>
+
+      <p>This policy explains what the SafeTap iPhone app (“SafeTap”, “we”, “us”) does with information, feature by feature. It applies to the app and its extensions: the on-device shield, the Safari content blocker, and the Messages filter. It also covers this website, which uses no cookies, analytics, or trackers.</p>
+
+      <h2 id="web-shield">Web &amp; Phishing Shield (on-device DNS filtering)</h2>
+      <p>When you turn on the shield, iOS asks you to allow a VPN configuration. SafeTap uses Apple’s Network Extension framework to run a small DNS filter <strong>on your iPhone</strong>. It does not route your traffic through a SafeTap server, and SafeTap does not operate any server that receives your browsing.</p>
+      <ul>
+        <li>When an app looks up a website address (a DNS query), SafeTap compares the domain name with a blocklist of known phishing, scam, and malware domains stored on your device.</li>
+        <li><strong>If the domain is on the blocklist</strong>, the lookup is stopped on your iPhone and the site never connects. SafeTap saves a short entry to the activity log on your device: the blocked domain, its threat category, and the time. This lets you see what was blocked. It is never uploaded.</li>
+        <li><strong>If the domain is not on the blocklist</strong>, the lookup is sent, encrypted with DNS-over-HTTPS, to Cloudflare’s malware-blocking resolver (1.1.1.2, security.cloudflare-dns.com) so the site can load, exactly as a normal DNS lookup would be. SafeTap does not record these allowed lookups anywhere.</li>
+        <li>SafeTap only handles DNS lookups. It does not see the pages you visit, what you type, or the content of any connection.</li>
+      </ul>
+      <p>Cloudflare processes these lookups under its <a href="https://developers.cloudflare.com/1.1.1.1/privacy/public-dns-resolver/">public resolver privacy commitments</a>, which include not selling data and deleting resolver logs within 25 hours.</p>
+      <p>We never log, collect, share, or sell your browsing history.</p>
+
+      <h2 id="safari">Safari blocker</h2>
+      <p>The optional Safari content blocker gives Safari a list of rules that block known dangerous sites. Safari applies these rules itself. By Apple’s design, content blockers cannot see the pages you visit, and SafeTap receives no information from Safari.</p>
+
+      <h2 id="texts">Scam Text Filter (100% offline)</h2>
+      <p>If you turn on SafeTap in Settings › Apps › Messages › Unknown &amp; Spam, iOS lets SafeTap sort texts from senders who are not in your contacts. Messages from your contacts are never shown to SafeTap.</p>
+      <ul>
+        <li>Each message is checked <strong>entirely on your iPhone</strong> against built-in scam patterns and known scam domains. SafeTap’s Messages filter has no network access and never sends message content, phone numbers, or sender details anywhere.</li>
+        <li>If a text is moved to Junk, SafeTap records the suspicious link’s domain (or the sender’s email domain), the category, and the time in your on-device activity log. The message text itself is not stored.</li>
+      </ul>
+
+      <h2 id="breach">Email Breach Watch (optional)</h2>
+      <p>Breach Watch only runs if you add an email address. When you do, and each time you run a check, SafeTap sends that email address over HTTPS to the <a href="https://xposedornot.com">XposedOrNot</a> breach-lookup service, which replies with the names of known breaches that include it. No other information is sent, and the request is not linked to your identity or device by us.</p>
+      <p>Your watched addresses and the results are stored only on your iPhone. Remove an address in the app at any time and its results are deleted with it.</p>
+
+      <h2 id="health">Wi-Fi &amp; iOS Health</h2>
+      <p>These checks read settings on your iPhone, such as whether a passcode is set, the current connection type, whether a network proxy is active, and your iOS version. The results are shown to you and nothing is sent anywhere.</p>
+      <p>The link checker in the app also works on the device. Links you paste are compared with the local blocklist and are not uploaded.</p>
+
+      <h2 id="purchases">Subscriptions and payments</h2>
+      <p>Purchases are handled by Apple through the App Store. We never receive your name, Apple Account, or payment details. SafeTap uses Apple’s StoreKit on your device to confirm whether your subscription is active. Apple’s handling of purchase data is covered by <a href="https://www.apple.com/legal/privacy/">Apple’s Privacy Policy</a>.</p>
+
+      <h2 id="not-collected">What we never collect</h2>
+      <ul>
+        <li>Browsing history, page content, or search queries</li>
+        <li>Text message content, contacts, or call history</li>
+        <li>Your location, photos, or advertising identifier</li>
+        <li>Analytics, crash reports through third-party SDKs, or usage tracking of any kind</li>
+      </ul>
+      <p>SafeTap does not track you across apps or websites, and we do not sell or share personal information.</p>
+
+      <h2 id="storage">Storage and deletion</h2>
+      <p>SafeTap stores its data (the activity log, watched emails, breach results, and settings) in a private container on your iPhone shared only between SafeTap and its own extensions. You can clear the activity log or remove watched emails in the app. Deleting SafeTap removes all of it from your device. Because we don’t hold your data on our servers, there is nothing for us to delete on our side.</p>
+
+      <h2 id="third-parties">Third-party services</h2>
+      <ul>
+        <li><strong>Cloudflare</strong> resolves allowed DNS lookups while the shield is on.</li>
+        <li><strong>XposedOrNot</strong> receives email addresses you choose to watch, only when you use Breach Watch.</li>
+        <li><strong>Apple</strong> processes App Store purchases and TestFlight feedback you choose to send.</li>
+      </ul>
+      <p>No other third parties receive information from SafeTap.</p>
+
+      <h2 id="rights">Your choices and rights</h2>
+      <p>You can turn the shield off, disable the Safari blocker or Messages filter in iOS Settings, or stop using Breach Watch at any time. Depending on where you live (for example under the GDPR or CCPA), you may have rights to access or delete personal data. Since SafeTap keeps your data on your device, you can exercise these rights directly in the app. For anything else, email us and we’ll respond within 30 days.</p>
+
+      <h2 id="children">Children</h2>
+      <p>SafeTap is not directed at children under 13, and we do not knowingly collect personal information from children.</p>
+
+      <h2 id="changes">Changes to this policy</h2>
+      <p>If we change how SafeTap handles information, we’ll update this page and the effective date above. Significant changes will also be noted in the app’s release notes.</p>
+
+      <h2 id="contact">Contact</h2>
+      <p>Questions about privacy? Email <a href="mailto:support@usesafetap.com">support@usesafetap.com</a>.</p>
+    </article>
+  </main>
+
+  <footer class="wrap site-footer">
+    <a class="brand" href="../index.html">
+      <img src="../assets/safetap-mark.svg" alt="" width="26" height="26">
+      SafeTap
+    </a>
+    <nav aria-label="Footer">
+      <a href="../privacy.html">Privacy Policy</a>
+      <a href="../terms.html">Terms of Use</a>
+      <a href="../support.html">Support</a>
+      <a href="mailto:support@usesafetap.com">support@usesafetap.com</a>
+    </nav>
+    <span>© 2026 SafeTap</span>
+  </footer>
+</body>
+</html>

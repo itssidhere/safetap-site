@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Technical architecture — SafeTap</title>
+  <meta name="description" content="How SafeTap works under the hood on iOS: local split-DNS filtering, encrypted Cloudflare Security DoH (1.1.1.2), offline SMS classification, and zero custom backend servers.">
+  <link rel="canonical" href="https://usesafetap.com/security">
+  <meta name="theme-color" content="#F5F5F2">
+  <link rel="icon" href="assets/safetap-mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/AppIcon-1024.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="wrap site-header">
+    <a class="brand" href="index.html" aria-label="SafeTap home">
+      <img src="assets/safetap-mark.svg" alt="" width="32" height="32">
+      SafeTap
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="nav-optional" href="index.html#how">Overview</a>
+      <a class="nav-optional" href="index.html#pricing">Pricing</a>
+      <a href="support.html">Support</a>
+    </nav>
+  </header>
+
+  <main id="main" class="wrap doc">
+    <header class="doc__head">
+      <h1 class="display display--doc">How SafeTap works under the hood</h1>
+      <p class="lede">SafeTap runs no custom backend servers. Filtering happens on your iPhone using Apple’s native NetworkExtension, IdentityLookup, and Safari Content Blocker frameworks.</p>
+    </header>
+
+    <section class="doc__section">
+      <h2>1. Local split-DNS shield (NEPacketTunnelProvider)</h2>
+      <p>When you turn SafeTap on, iOS installs a lightweight on-device network extension that routes <strong>only DNS lookups</strong>—never your actual webpage traffic, photos, or logins—to a local virtual resolver (<code>10.77.0.3</code>).</p>
+      <ul>
+        <li><strong>On-device check first:</strong> Every domain lookup is checked locally in under 1 ms against SafeTap’s embedded phishing, scam, and brand-impersonation rules. Matched domains immediately receive <code>NXDOMAIN</code> so the page never connects, and nothing leaves your phone.</li>
+        <li><strong>Encrypted cloud check for unknown domains:</strong> Domains that pass the local check are forwarded over encrypted DNS-over-HTTPS (DoH) directly to Cloudflare Security DNS (<code>1.1.1.2</code> / <code>1.0.0.2</code>), which blocks millions of newly discovered malware and phishing domains globally.</li>
+        <li><strong>Direct web traffic:</strong> Once an allowed domain resolves to its IP address, your browser connects straight to the website over your normal Wi-Fi or cellular connection—zero proxy bottleneck and minimal battery impact.</li>
+      </ul>
+    </section>
+
+    <section class="doc__section">
+      <h2>2. Optional iOS extensions (power users)</h2>
+      <ul>
+        <li><strong>Safari Content Blocker (<code>SFContentBlockerManager</code>):</strong> Runs inside Safari using compiled WebKit rules to block known phishing redirectors even when iCloud Private Relay is active.</li>
+        <li><strong>Scam Text Filter (<code>ILMessageFilterExtension</code>):</strong> Evaluates SMS messages from unknown senders 100% offline on-device. Messages from your contacts are never exposed to SafeTap, and text content never leaves your iPhone.</li>
+      </ul>
+    </section>
+
+    <section class="doc__section">
+      <h2>3. Email breach watch &amp; device health checks</h2>
+      <ul>
+        <li><strong>Email Breach Watch:</strong> If you opt in and add an email address, SafeTap queries the public XposedOrNot API over HTTPS with that address only to check for known breaches.</li>
+        <li><strong>Device &amp; Wi-Fi Health:</strong> Runs locally using <code>LAContext</code> (passcode/biometrics), <code>NWPathMonitor</code> (network interface), <code>CFNetworkCopySystemProxySettings</code> (unexpected proxy detection), and iOS version checks.</li>
+      </ul>
+    </section>
+
+    <section class="doc__section">
+      <h2>What leaves your iPhone</h2>
+      <div class="spec tile" role="table" aria-label="Data boundary by component">
+        <div class="spec__row spec__row--head" role="row">
+          <span role="columnheader">Component</span>
+          <span role="columnheader">Where it runs</span>
+          <span role="columnheader">What leaves your phone</span>
+        </div>
+        <div class="spec__row" role="row">
+          <div class="spec__name" role="rowheader"><h3>Local phishing blocklist</h3></div>
+          <p class="spec__does" role="cell">On-device</p>
+          <p class="spec__leaves" role="cell"><strong>Nothing.</strong> Blocked domains never leave your iPhone.</p>
+        </div>
+        <div class="spec__row" role="row">
+          <div class="spec__name" role="rowheader"><h3>Clean DNS resolution</h3></div>
+          <p class="spec__does" role="cell">Cloudflare Security DoH (<code>1.1.1.2</code>)</p>
+          <p class="spec__leaves" role="cell">Encrypted domain lookup only—no webpage URLs, paths, or traffic.</p>
+        </div>
+        <div class="spec__row" role="row">
+          <div class="spec__name" role="rowheader"><h3>Scam Text Filter &amp; Safari Blocker</h3></div>
+          <p class="spec__does" role="cell">On-device</p>
+          <p class="spec__leaves" role="cell"><strong>Nothing.</strong> 100% offline.</p>
+        </div>
+        <div class="spec__row" role="row">
+          <div class="spec__name" role="rowheader"><h3>Email Breach Watch</h3></div>
+          <p class="spec__does" role="cell">Optional HTTPS check</p>
+          <p class="spec__leaves" role="cell">Only the email address you add (removable anytime).</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap site-footer">
+    <a class="brand" href="index.html">
+      <img src="assets/safetap-mark.svg" alt="" width="26" height="26">
+      SafeTap
+    </a>
+    <nav aria-label="Footer">
+      <a href="security.html">Technical details</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Use</a>
+      <a href="support.html">Support</a>
+      <a href="mailto:support@usesafetap.com">support@usesafetap.com</a>
+    </nav>
+    <span>© 2026 SafeTap</span>
+  </footer>
+</body>
+</html>
